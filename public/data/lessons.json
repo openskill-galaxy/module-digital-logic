@@ -3,66 +3,102 @@
     "id": "mod-digital-logic-l-1",
     "courseId": "mod-digital-logic-c-1",
     "order": 1,
-    "title": "数字逻辑电路 环境依赖搭建与运行机制",
+    "title": "进位计数制与补码",
     "slug": "lesson-1-1",
-    "summary": "了解平台运行依赖、环境参数配置以及本地运行引导流程。",
-    "contentMarkdown": "# 数字逻辑电路 环境依赖搭建与运行机制\n          \n## 1. 概述与背景\n在进行 `数字逻辑电路` 的开发实践中，`数字逻辑电路 环境依赖搭建与运行机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数字逻辑电路 生产实践示例\nconsole.log(\"Initializing 数字逻辑电路 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
+    "summary": "研习主题包括数制与编码、补码。",
+    "contentMarkdown": "## 例题1 · 数制与编码\n\n十进制数 13 的 8421 BCD 码表示是？\n\n- A. 1101\n- B. 0001 0011\n- C. 0001 0100\n- D. 0011 0001\n\n**参考答案**　B\n\n8421 BCD 码用 4 位二进制表示 1 位十进制数字，13 拆成十位 1 和个位 3，分别编码为 0001 和 0011，合起来是 0001 0011。A 选项 1101 是 13 的纯二进制表示而非 BCD 码；C 是 14 的 BCD 码；D 把两个数字的顺序写反了。\n\n## 例题2 · 补码\n\n用 8 位二进制补码表示有符号数，能表示的整数范围是？\n\n- A. -127 ~ +127\n- B. -128 ~ +127\n- C. -128 ~ +128\n- D. 0 ~ 255\n\n**参考答案**　B\n\nn 位补码的表示范围是 -2^(n-1) 到 2^(n-1)-1，8 位即 -128 ~ +127。负数比正数多一个，因为 1000 0000 表示 -128 而没有对应的 +128。A 是原码/反码的范围（它们有 +0 和 -0 两个零）；D 是 8 位无符号数的范围。\n\n## 逐位编码 BCD\n\n把十进制的每一位分别写成四位二进制。先预测 19 的编码，再把 19 改成 90，留意个位 0 占用的四位。\n\n```javascript\nconst digits = String(19).split(\"\");\nconst bcd = digits.map(digit => Number(digit).toString(2).padStart(4, \"0\"));\nconsole.log(bcd.join(\" \"));\n```\n\n19 输出 0001 1001，90 输出 1001 0000。直接把 19 转成二进制会得到 10011，这与逐位编码不同。",
     "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "estimatedMinutes": 10,
+    "practiceQuestionIds": [
+      "mod-digital-logic-q-1",
+      "mod-digital-logic-q-3"
+    ]
   },
   {
     "id": "mod-digital-logic-l-2",
     "courseId": "mod-digital-logic-c-1",
     "order": 2,
-    "title": "数字逻辑电路 配置文件覆盖与属性解析",
+    "title": "逻辑代数与卡诺图",
     "slug": "lesson-1-2",
-    "summary": "学习多环境配置管理，利用环境变量覆盖规则进行定制开发。",
-    "contentMarkdown": "# 数字逻辑电路 配置文件覆盖与属性解析\n          \n## 1. 概述与背景\n在进行 `数字逻辑电路` 的开发实践中，`数字逻辑电路 配置文件覆盖与属性解析` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数字逻辑电路 生产实践示例\nconsole.log(\"Initializing 数字逻辑电路 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括逻辑代数、卡诺图、逻辑化简。",
+    "contentMarkdown": "## 例题1 · 逻辑代数\n\n根据摩根定律（De Morgan），表达式 NOT(A·B) 等价于以下哪一项？\n\n- A. NOT(A) · NOT(B)\n- B. NOT(A) + NOT(B)\n- C. A + B\n- D. NOT(A + B)\n\n**参考答案**　B\n\n摩根定律：与的非等于非的或，即 NOT(A·B) = NOT(A) + NOT(B)；或的非等于非的与，即 NOT(A+B) = NOT(A)·NOT(B)。A 选项混淆了两条定律；C、D 与原式在真值表上不等价（例如 A=1、B=0 时可验证）。\n\n## 例题2 · 逻辑化简\n\n使用卡诺图化简逻辑函数时，圈组（画圈合并最小项）必须满足的条件是？\n\n- A. 每个圈内的 1 的个数必须是 2 的整数次幂（1、2、4、8…）\n- B. 每个圈内的 1 的个数可以是任意正整数\n- C. 圈只能在图内部画，不能跨越卡诺图的边界\n- D. 每个 1 只允许被一个圈覆盖，不能重复圈\n\n**参考答案**　A\n\n卡诺图化简的圈必须是 2^k 个相邻的 1 组成的矩形（1、2、4、8…个），这样每圈可消去 k 个变量。卡诺图采用格雷码排列，上下、左右边界是逻辑相邻的，圈可以“卷绕”跨边界（C 错）；一个 1 可以被多个圈重复使用（D 错），这不影响结果正确性。\n\n## 用真值表验证化简\n\n表达式 F = A·B + A·¬B 可化为 A。枚举两个输入的四种组合，逐行对照原式与化简结果。\n\n```javascript\nfor (const a of [0, 1]) {\n  for (const b of [0, 1]) {\n    const f = (a & b) | (a & (1 - b));\n    console.log(a, b, f, a);\n  }\n}\n```\n\n第三、四列应逐行相同。试着去掉第二项，找出两列第一次不同的输入组合。",
+    "knowledgePoints": [
+      "kp-19"
+    ],
+    "estimatedMinutes": 10,
+    "practiceQuestionIds": [
+      "mod-digital-logic-q-2",
+      "mod-digital-logic-q-5"
+    ]
   },
   {
     "id": "mod-digital-logic-l-3",
     "courseId": "mod-digital-logic-c-2",
     "order": 1,
-    "title": "数字逻辑电路 API 接口规范与数据通信",
+    "title": "译码器与组合电路",
     "slug": "lesson-2-1",
-    "summary": "掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
-    "contentMarkdown": "# 数字逻辑电路 API 接口规范与数据通信\n          \n## 1. 概述与背景\n在进行 `数字逻辑电路` 的开发实践中，`数字逻辑电路 API 接口规范与数据通信` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数字逻辑电路 生产实践示例\nconsole.log(\"Initializing 数字逻辑电路 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括组合逻辑、译码器、加法器。",
+    "contentMarkdown": "## 例题1 · 译码器\n\n关于 3-8 译码器 74HC138，当使能端有效时，其输出特性是？\n\n- A. 8 个输出中只有被选中的一个为低电平，其余为高电平\n- B. 8 个输出中只有被选中的一个为高电平，其余为低电平\n- C. 所有输出同时反映输入的二进制值\n- D. 输出为输入三位二进制数的格雷码\n\n**参考答案**　A\n\n74HC138 是低电平有效输出的 3 线-8 线译码器：三位地址输入 A2A1A0 选中对应的一路输出 Y0~Y7，被选中的输出为 0，其余保持 1。正因为输出低有效，它可以直接输出最小项的“非”，配合与非门实现任意逻辑函数或做片选译码。\n\n## 例题2 · 加法器\n\n半加器与全加器的区别在于：全加器多了一个来自低位的进位输入。\n\n**参考答案**　正确\n\n正确。半加器只对两个 1 位数 A、B 求和，输出 Sum=A⊕B、进位 Cout=A·B；全加器额外接收低位进位 Cin，Sum=A⊕B⊕Cin，Cout=A·B + (A⊕B)·Cin。多位串行进位加法器就是把全加器逐位级联，进位逐级传递。",
+    "knowledgePoints": [
+      "kp-49",
+      "kp-81"
+    ],
+    "estimatedMinutes": 8,
+    "practiceQuestionIds": [
+      "mod-digital-logic-q-6",
+      "mod-digital-logic-q-22"
+    ]
   },
   {
     "id": "mod-digital-logic-l-4",
     "courseId": "mod-digital-logic-c-2",
     "order": 2,
-    "title": "数字逻辑电路 核心控制器与数据校验机制",
+    "title": "触发器与计数器",
     "slug": "lesson-2-2",
-    "summary": "掌握核心控制器的异常处理、拦截器配置与入参格式合法性检查。",
-    "contentMarkdown": "# 数字逻辑电路 核心控制器与数据校验机制\n          \n## 1. 概述与背景\n在进行 `数字逻辑电路` 的开发实践中，`数字逻辑电路 核心控制器与数据校验机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数字逻辑电路 生产实践示例\nconsole.log(\"Initializing 数字逻辑电路 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括时序逻辑、触发器、计数器。",
+    "contentMarkdown": "## 例题1 · 触发器\n\nD 触发器与 D 锁存器（Latch）的本质区别是？\n\n- A. 触发器在时钟边沿采样数据，锁存器在使能电平有效期间数据透明传输\n- B. 触发器只能存 1 位，锁存器可以存多位\n- C. 锁存器速度更慢且功耗更高，因此被淘汰\n- D. 触发器是组合逻辑，锁存器是时序逻辑\n\n**参考答案**　A\n\n边沿触发的 D 触发器只在时钟上升沿（或下降沿）瞬间采样 D 端数据；电平敏感的 D 锁存器在使能有效期间输出跟随输入（透明），使能撤销时保持。两者都是 1 位存储单元（B 错），都属于时序逻辑（D 错）。在同步设计中通常应避免用锁存器，是因为它容易由不完整的 if/case 语句意外综合出来且不利于时序分析，而非速度功耗问题（C 错）。\n\n## 例题2 · 计数器\n\n要构成模 12 的计数器（计 0~11），至少需要多少个触发器？\n\n- A. 3 个\n- B. 4 个\n- C. 6 个\n- D. 12 个\n\n**参考答案**　B\n\nn 个触发器最多能表示 2^n 个状态。模 12 需要 12 个状态，2^3=8 < 12 < 16=2^4，所以至少需要 4 个触发器。实际实现时可用 4 位二进制计数器在计到 12（1100）时同步/异步清零，构成模 12 计数。",
+    "knowledgePoints": [
+      "kp-193",
+      "kp-161"
+    ],
+    "estimatedMinutes": 10,
+    "practiceQuestionIds": [
+      "mod-digital-logic-q-7",
+      "mod-digital-logic-q-8"
+    ]
   },
   {
     "id": "mod-digital-logic-l-5",
     "courseId": "mod-digital-logic-c-3",
     "order": 1,
-    "title": "数字逻辑电路 缓存优化与垃圾回收调优",
+    "title": "Verilog 赋值与综合",
     "slug": "lesson-3-1",
-    "summary": "定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
-    "contentMarkdown": "# 数字逻辑电路 缓存优化与垃圾回收调优\n          \n## 1. 概述与背景\n在进行 `数字逻辑电路` 的开发实践中，`数字逻辑电路 缓存优化与垃圾回收调优` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数字逻辑电路 生产实践示例\nconsole.log(\"Initializing 数字逻辑电路 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Verilog、HDL、综合。",
+    "contentMarkdown": "## 例题1 · HDL\n\n在 Verilog 中，描述时序逻辑（在时钟上升沿把 d 打入 q）应采用的写法是？\n\n- A. always @(posedge clk) q <= d;\n- B. always @(d) q = d;\n- C. assign q = d;\n- D. always @(negedge clk or d) q <= d;\n\n**参考答案**　A\n\n时序逻辑用 always @(posedge clk) 块并使用非阻塞赋值 <=，综合结果是 D 触发器。B 是电平敏感的组合式写法且用了阻塞赋值，不会生成触发器；C 的 assign 只能描述组合逻辑连线；D 把数据信号 d 混入边沿敏感列表，是非法/不可综合的混合写法（敏感列表中边沿和电平不能混用信号语义）。\n\n## 例题2 · 综合\n\n在 Verilog 的 always 组合逻辑块中，如果 if-else 分支不完整（缺少 else 且未给默认值），综合器通常会产生什么结果？\n\n- A. 综合报错，无法生成网表\n- B. 自动补 0 作为默认输出\n- C. 推断出锁存器（Latch）以保持旧值\n- D. 生成一个 D 触发器\n\n**参考答案**　C\n\n组合 always 块中信号必须在所有分支路径上都被赋值；若某条件下没有赋值，硬件必须“记住”旧值，综合器只能推断出电平敏感锁存器来实现，这通常是设计缺陷（毛刺敏感、难做静态时序分析）。大多数工具只给 warning 而不报错（A 错），也不会自动补默认值（B 错）；触发器只有边沿敏感块才会生成（D 错）。",
+    "knowledgePoints": [
+      "kp-289"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-digital-logic-q-9",
+      "mod-digital-logic-q-10"
+    ]
   },
   {
     "id": "mod-digital-logic-l-6",
     "courseId": "mod-digital-logic-c-3",
     "order": 2,
-    "title": "数字逻辑电路 可观测性日志与分布式链路监控",
+    "title": "时钟约束与跨域采样",
     "slug": "lesson-3-2",
-    "summary": "配置全局日志收集管道，分析高负载服务下的运行指标波动。",
-    "contentMarkdown": "# 数字逻辑电路 可观测性日志与分布式链路监控\n          \n## 1. 概述与背景\n在进行 `数字逻辑电路` 的开发实践中，`数字逻辑电路 可观测性日志与分布式链路监控` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数字逻辑电路 生产实践示例\nconsole.log(\"Initializing 数字逻辑电路 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括时序分析、FPGA、跨时钟域。",
+    "contentMarkdown": "## 例题1 · 时序分析\n\n同步时序电路中，触发器的建立时间（setup time）是指？\n\n- A. 时钟有效沿到来之前，数据必须保持稳定的最短时间\n- B. 时钟有效沿到来之后，数据必须保持稳定的最短时间\n- C. 时钟有效沿到输出 Q 变化的延迟时间\n- D. 电路上电到可以正常工作所需的初始化时间\n\n**参考答案**　A\n\n建立时间是数据在时钟有效沿之前必须已经稳定的最短时间；B 描述的是保持时间（hold time）；C 是时钟到输出延迟 Tco（clock-to-Q）。违反建立/保持时间会使触发器进入亚稳态，输出在一段不确定时间内既非 0 也非 1。\n\n## 例题2 · 跨时钟域\n\n在 FPGA 设计中，下列关于跨时钟域（CDC）和复位处理的做法，属于正确/推荐做法的有哪些？\n\n- A. 单比特控制信号跨时钟域时使用两级触发器同步（打两拍）\n- B. 多比特数据总线跨时钟域时直接对每一位分别打两拍即可保证一致性\n- C. 多比特数据可通过异步 FIFO 或握手协议安全跨域\n- D. 推荐使用“异步复位、同步释放”来避免复位释放时的亚稳态\n\n**参考答案**　A、C、D\n\n单比特信号打两拍是标准同步化手段，可把亚稳态传播概率降到极低（A 对）。多比特总线各位延迟不同，分别打两拍会出现“撕裂”——不同位在不同拍被采到，数据瞬间不一致，必须用异步 FIFO、握手或格雷码计数等机制（B 错、C 对）。异步复位可靠地复位、同步地释放，避免复位撤销沿与时钟沿竞争引起亚稳态（D 对）。",
+    "knowledgePoints": [
+      "kp-245"
+    ],
+    "estimatedMinutes": 16,
+    "practiceQuestionIds": [
+      "mod-digital-logic-q-11",
+      "mod-digital-logic-q-17"
+    ]
   }
 ]

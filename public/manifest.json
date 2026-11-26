@@ -1,6 +1,7 @@
 {
-  "short_name": "OpenSkill Module",
-  "name": "OpenSkill Galaxy — 学习自测模块",
+  "short_name": "数字逻辑电路",
+  "name": "OpenSkill Galaxy — 数字逻辑电路",
+  "description": "面向学习《数字电子技术基础》、数字逻辑电路、组合逻辑电路、时序逻辑电路、FPGA入门、Quartus、BDF原理图设计与课程设计的学生。覆盖数制编码、逻辑代数、逻辑门、编码器/译码器/数据选择器/加法器/比较器、触发器、计数器、寄存器、时序逻辑、脉冲波形、存储器、可编程逻辑器件、",
   "icons": [
     {
       "src": "favicon.svg",
@@ -8,9 +9,10 @@
       "sizes": "any"
     }
   ],
-  "start_url": ".",
-  "background_color": "#fbfbfd",
-  "theme_color": "#4f46e5",
+  "start_url": "/module-digital-logic/",
+  "scope": "/module-digital-logic/",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3039c9",
   "display": "standalone",
   "orientation": "portrait"
 }

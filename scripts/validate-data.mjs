@@ -1,133 +1,97 @@
-#!/usr/bin/env node
-// Lightweight data validation for CI — no external dependencies
-import fs from 'fs/promises';
-import { resolve, dirname } from 'path';
-import { fileURLToPath } from 'url';
+// Standalone check for a module checkout. The tools repository adds full schema validation.
+import { readFileSync } from 'node:fs';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataDir = resolve(__dirname, '..', 'public', 'data');
+const dataDir = new URL('../public/data/', import.meta.url);
+const read = (name) => JSON.parse(readFileSync(new URL(name + '.json', dataDir), 'utf8'));
+const datasets = ['courses', 'lessons', 'knowledge-points', 'questions', 'exams',
+  'cases', 'routes', 'glossary', 'faqs', 'tags'];
+const searchTypes = { courses: 'course', lessons: 'lesson', 'knowledge-points': 'knowledge',
+  questions: 'question', cases: 'case', routes: 'route', glossary: 'glossary', faqs: 'faq' };
 
-const REQUIRED_FILES = [
-  'courses.json', 'lessons.json', 'knowledge-points.json', 'questions.json',
-  'exams.json', 'cases.json', 'routes.json', 'glossary.json', 'faqs.json',
-  'tags.json', 'module.json', 'search-index.json',
-];
-
-let errors = 0;
-
-async function loadJson(file) {
-  const raw = await fs.readFile(resolve(dataDir, file), 'utf8');
-  return JSON.parse(raw);
-}
-
-function err(msg) {
-  console.log(`  ❌ ${msg}`);
-  errors++;
-}
-
-function ok(msg) {
-  console.log(`  ✅ ${msg}`);
-}
-
-async function main() {
-  console.log('\n=== Validate Static Data ===\n');
-
-  // 1. Required files exist and are valid JSON
-  console.log('--- File Existence & JSON Parse ---');
-  for (const f of REQUIRED_FILES) {
-    try {
-      const stat = await fs.stat(resolve(dataDir, f));
-      await loadJson(f);
-      ok(`${f} (${(stat.size/1024).toFixed(0)} KB)`);
-    } catch (e) {
-      err(`${f}: ${e.message}`);
-    }
-  }
-
-  // 2. Load core data
-  console.log('\n--- Duplicate ID Check ---');
-  const filesToCheck = ['courses','lessons','knowledge-points','questions','exams','cases','routes','glossary','faqs','tags'];
+function validate() {
+  const meta = read('module');
   const data = {};
-  for (const f of filesToCheck) {
-    try { data[f] = await loadJson(`${f}.json`); } catch { data[f] = []; }
-  }
+  const ids = {};
+  const problems = [];
+  const expectedIndex = new Set();
+  for (const name of datasets) {
+    const rows = read(name);
+    if (!Array.isArray(rows)) throw new Error(name + '.json must contain an array');
+    data[name] = rows;
+    ids[name] = new Set();
+    const slugs = new Set();
+    const published = rows.filter((row) => row.editorialStatus !== 'draft');
+    const key = name === 'knowledge-points' ? 'knowledgePoints' : name;
+    if (meta.stats?.[key] !== published.length) problems.push(name + ': public count differs from module.json');
 
-  for (const [name, arr] of Object.entries(data)) {
-    if (!Array.isArray(arr)) continue;
-    const ids = arr.map(i => i?.id).filter(Boolean);
-    const unique = new Set(ids);
-    if (ids.length !== unique.size) {
-      const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
-      err(`${name}.json: ${new Set(dupes).size} duplicate ID(s)`);
-    } else {
-      ok(`${name}.json: ${ids.length} unique IDs`);
+    for (const row of rows) {
+      if (!row.id || ids[name].has(row.id)) problems.push(name + ': missing or duplicate id ' + row.id);
+      ids[name].add(row.id);
+      if (row.slug && slugs.has(row.slug)) problems.push(name + ': duplicate slug ' + row.slug);
+      if (row.slug) slugs.add(row.slug);
+    }
+    if (searchTypes[name]) {
+      for (const row of published) expectedIndex.add(searchTypes[name] + ':' + row.id);
     }
   }
 
-  // 3. Reference checks
-  console.log('\n--- Reference Integrity ---');
-  const courseIds = new Set(data.courses.map(c => c.id));
-  const lessonIds = new Set(data.lessons.map(l => l.id));
-  const kpIds = new Set(data['knowledge-points'].map(k => k.id));
-  const qIds = new Set(data.questions.map(q => q.id));
-
-  let refErrors = 0;
-
-  // courses.lessons → lessons
-  for (const c of data.courses) {
-    for (const lid of (c.lessons || [])) {
-      if (!lessonIds.has(lid)) refErrors++;
+  function references(source, field, target) {
+    for (const row of data[source]) {
+      const value = row[field];
+      if (value === undefined || value === null || value === '') continue;
+      for (const id of Array.isArray(value) ? value : [value]) {
+        if (!ids[target].has(id)) problems.push(row.id + '.' + field + ': unknown ' + id);
+      }
     }
   }
 
-  // lessons.courseId → courses
-  for (const l of data.lessons) {
-    if (!courseIds.has(l.courseId)) refErrors++;
-  }
+  references('courses', 'lessons', 'lessons');
+  references('lessons', 'courseId', 'courses');
+  references('lessons', 'knowledgePoints', 'knowledge-points');
+  references('lessons', 'practiceQuestionIds', 'questions');
+  references('questions', 'related_questions', 'questions');
+  references('questions', 'knowledge_points', 'knowledge-points');
+  references('exams', 'questionIds', 'questions');
+  references('cases', 'knowledgePoints', 'knowledge-points');
+  references('cases', 'relatedQuestionIds', 'questions');
+  references('knowledge-points', 'relatedQuestions', 'questions');
+  references('knowledge-points', 'relatedCases', 'cases');
+  references('knowledge-points', 'glossary', 'glossary');
 
-  // lessons.knowledgePoints → knowledge-points
-  for (const l of data.lessons) {
-    for (const kpid of (l.knowledgePoints || [])) {
-      if (!kpIds.has(kpid)) refErrors++;
-    }
-  }
-
-  // exams.questionIds → questions
-  for (const e of data.exams) {
-    for (const qid of (e.questionIds || [])) {
-      if (!qIds.has(qid)) refErrors++;
-    }
-  }
-
-  // questions.related_questions → questions
   for (const q of data.questions) {
-    for (const rid of (q.related_questions || [])) {
-      if (!qIds.has(rid)) refErrors++;
+    if (!q.type || !q.stem || !q.explanation || !q.difficulty || !(q.estimated_time > 0) ||
+        !Array.isArray(q.options) || !Array.isArray(q.answer) || !q.answer.length ||
+        !Array.isArray(q.tags) || !Array.isArray(q.knowledge_points)) {
+      problems.push(q.id + ': missing question fields');
+      continue;
+    }
+    if (!ids.courses.has(q.chapter) && !ids.lessons.has(q.chapter)) problems.push(q.id + ': unknown chapter ' + q.chapter);
+    if (q.type === 'single' || q.type === 'multiple') {
+      const keys = new Set(q.options.map((option) => option.key));
+      if (keys.size < 2 || keys.size !== q.options.length || q.answer.some((key) => !keys.has(key)) ||
+          new Set(q.answer).size !== q.answer.length || (q.type === 'single' && q.answer.length !== 1)) {
+        problems.push(q.id + ': invalid choice options or answer');
+      }
+    }
+    if (q.type === 'judge' && (q.answer.length !== 1 || !['T', 'F'].includes(q.answer[0]))) {
+      problems.push(q.id + ': invalid true/false answer');
     }
   }
 
-  if (refErrors === 0) ok('All key references valid');
-  else err(`${refErrors} missing reference(s)`);
-
-  // 4. search-index.json has entries
-  console.log('\n--- Search Index ---');
-  try {
-    const si = await loadJson('search-index.json');
-    if (Array.isArray(si) && si.length > 0) ok(`search-index.json: ${si.length} entries`);
-    else err('search-index.json is empty or not an array');
-  } catch {
-    err('search-index.json missing or invalid');
+  const index = read('search-index');
+  if (!Array.isArray(index)) throw new Error('search-index.json must contain an array');
+  for (const entry of index) {
+    const key = entry.type + ':' + entry.id;
+    if (!entry.url || !entry.title || !expectedIndex.delete(key)) problems.push('Invalid search entry: ' + key);
   }
-
-  // Verdict
-  console.log('\n' + '='.repeat(40));
-  if (errors === 0) {
-    console.log('✅ VALIDATION PASSED');
-    process.exit(0);
-  } else {
-    console.log(`❌ VALIDATION FAILED (${errors} error(s))`);
-    process.exit(1);
-  }
+  for (const missing of expectedIndex) problems.push('Missing search entry: ' + missing);
+  if (problems.length) throw new Error(problems.slice(0, 20).join('\n') + '\nTotal errors: ' + problems.length);
+  console.log(meta.slug + ': data, published counts and ' + index.length + ' search entries validated');
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+try {
+  validate();
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}

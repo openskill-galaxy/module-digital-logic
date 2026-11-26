@@ -1,65 +1,64 @@
 [
   {
     "id": "mod-digital-logic-c-1",
-    "title": "数字逻辑电路 架构原理与初始化",
+    "title": "进位计数制与补码 / 逻辑代数与卡诺图",
     "slug": "course-1",
-    "summary": "深度探索 数字逻辑电路 的设计理念、运行架构以及初始化配置引导。",
+    "summary": "例题研习覆盖数制与编码、补码、逻辑代数、卡诺图、逻辑化简。",
     "order": 1,
     "difficulty": "easy",
-    "estimatedHours": 40,
+    "estimatedHours": 0.3,
     "lessons": [
       "mod-digital-logic-l-1",
       "mod-digital-logic-l-2"
     ],
     "tags": [
-      "数字逻辑",
-      "数字电路",
-      "FPGA",
-      "Quartus",
-      "Verilog",
-      "课程设计"
+      "数制与编码",
+      "补码",
+      "逻辑代数",
+      "卡诺图",
+      "逻辑化简"
     ]
   },
   {
     "id": "mod-digital-logic-c-2",
-    "title": "数字逻辑电路 核心机制与开发实战",
+    "title": "译码器与组合电路 / 触发器与计数器",
     "slug": "course-2",
-    "summary": "掌握 数字逻辑电路 的核心组件、API 接口调用以及本地开发调试。",
+    "summary": "例题研习覆盖组合逻辑、译码器、加法器、时序逻辑、触发器、计数器。",
     "order": 2,
     "difficulty": "easy",
-    "estimatedHours": 40,
+    "estimatedHours": 0.3,
     "lessons": [
       "mod-digital-logic-l-3",
       "mod-digital-logic-l-4"
     ],
     "tags": [
-      "数字逻辑",
-      "数字电路",
-      "FPGA",
-      "Quartus",
-      "Verilog",
-      "课程设计"
+      "组合逻辑",
+      "译码器",
+      "加法器",
+      "时序逻辑",
+      "触发器",
+      "计数器"
     ]
   },
   {
     "id": "mod-digital-logic-c-3",
-    "title": "数字逻辑电路 高级优化与生产部署",
+    "title": "Verilog 赋值与综合 / 时钟约束与跨域采样",
     "slug": "course-3",
-    "summary": "学习如何进行系统性能监控调优、高可用集群部署与数据存储。",
+    "summary": "例题研习覆盖Verilog、HDL、综合、时序分析、FPGA、跨时钟域。",
     "order": 3,
     "difficulty": "easy",
-    "estimatedHours": 40,
+    "estimatedHours": 0.5,
     "lessons": [
       "mod-digital-logic-l-5",
       "mod-digital-logic-l-6"
     ],
     "tags": [
-      "数字逻辑",
-      "数字电路",
-      "FPGA",
-      "Quartus",
       "Verilog",
-      "课程设计"
+      "HDL",
+      "综合",
+      "时序分析",
+      "FPGA",
+      "跨时钟域"
     ]
   }
 ]
